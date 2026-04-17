@@ -1,0 +1,119 @@
+@charset "UTF-8";
+/* =======================================
+   Absolute Theatre — Header / Navbar
+   ======================================= */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 0 40px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    transition: background var(--transition);
+}
+
+.site-header.scrolled {
+    background: rgba(26,26,26,0.95);
+    backdrop-filter: blur(8px);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.site-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--clr-white);
+    letter-spacing: 0.02em;
+}
+
+.header-nav {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+}
+
+.header-nav a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    transition: color var(--transition);
+}
+
+.header-nav a:hover { color: var(--clr-white); }
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 14px;
+}
+
+.header-search input {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 0.82rem;
+    color: var(--clr-white);
+    width: 120px;
+}
+
+.header-search input::placeholder { color: rgba(255,255,255,0.5); }
+
+.header-icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--clr-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    transition: opacity var(--transition);
+}
+.header-icon-btn:hover { opacity: 0.7; }
+
+.header-menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--clr-white);
+    font-size: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px;
+}
+
+.header-menu-btn span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--clr-white);
+    transition: all var(--transition);
+}
+
+@media (max-width: 768px) {
+    .header-nav { display: none; }
+    .header-search { display: none; }
+    .site-header { padding: 0 20px; }
+}

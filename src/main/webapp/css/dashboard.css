@@ -1,0 +1,64 @@
+@charset "UTF-8";
+/* =======================================
+   Absolute Theatre — Customer Dashboard
+   ======================================= */
+
+.dashboard-hero {
+    background: var(--clr-primary);
+    color: var(--clr-white);
+    padding: 100px 0 60px;
+}
+
+.dashboard-hero h1 {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.dashboard-hero p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+}
+
+.dashboard-section {
+    padding: 60px 0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 32px;
+}
+
+.section-header h2 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.section-header a {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color var(--transition);
+}
+
+.section-header a:hover { color: var(--clr-primary); }
+
+.empty-state {
+    text-align: center;
+    padding: 60px 0;
+    color: var(--clr-muted);
+}
+
+.empty-state p {
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}

@@ -1,0 +1,199 @@
+@charset "UTF-8";
+/* =======================================
+   Absolute Theatre — Auth Off-Canvas
+   ======================================= */
+
+.auth-panel {
+    position: fixed;
+    top: 0;
+    right: -480px;
+    width: 480px;
+    height: 100vh;
+    background: var(--clr-bg);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    overflow-y: auto;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+}
+
+.auth-panel.open { right: 0; }
+
+/* Panel Header */
+.auth-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.auth-panel-brand {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.auth-close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: var(--clr-muted);
+    line-height: 1;
+    padding: 0;
+    transition: color var(--transition);
+}
+.auth-close-btn:hover { color: var(--clr-primary); }
+
+/* Tabs */
+.auth-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--clr-border);
+    margin-bottom: 36px;
+}
+
+.auth-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all var(--transition);
+}
+
+.auth-tab.active {
+    color: var(--clr-primary);
+    border-bottom-color: var(--clr-primary);
+}
+
+.auth-tab svg { width: 14px; height: 14px; }
+
+/* Panel Content */
+.auth-panel-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.auth-panel-subtitle {
+    font-size: 0.9rem;
+    color: var(--clr-muted);
+    margin-bottom: 32px;
+    line-height: 1.5;
+}
+
+/* Tab Panes */
+.auth-pane { display: none; }
+.auth-pane.active { display: block; }
+
+/* Account Pane (initial) */
+.auth-account-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.auth-new-account {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.85rem;
+    color: var(--clr-muted);
+}
+
+.auth-new-account a {
+    display: block;
+    font-weight: 600;
+    text-decoration: underline;
+    color: var(--clr-primary);
+    margin-top: 6px;
+}
+
+/* Register specific */
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+.form-row .form-group { flex: 1; }
+
+.auth-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 8px 0 24px;
+}
+
+.auth-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: var(--clr-primary);
+}
+
+.auth-checkbox label {
+    font-size: 0.82rem;
+    color: var(--clr-muted);
+    line-height: 1.5;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+}
+
+.auth-divider {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--clr-muted);
+    margin: 16px 0;
+}
+
+.auth-footer-note {
+    margin-top: 24px;
+    font-size: 0.75rem;
+    color: var(--clr-muted);
+    line-height: 1.6;
+}
+
+.auth-footer-note a {
+    text-decoration: underline;
+    color: var(--clr-muted);
+}
+
+/* Password toggle */
+.input-with-icon {
+    position: relative;
+}
+.input-with-icon input { padding-right: 36px; }
+.input-with-icon .toggle-pw {
+    position: absolute;
+    right: 0;
+    bottom: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--clr-muted);
+    padding: 0;
+}
+
+@media (max-width: 520px) {
+    .auth-panel {
+        width: 100vw;
+        right: -100vw;
+        padding: 28px 24px;
+    }
+    .form-row { flex-direction: column; gap: 0; }
+}

@@ -1,0 +1,219 @@
+@charset "UTF-8";
+/* =======================================
+   Absolute Theatre — Global Styles
+   ======================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700;900&family=Work+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+    --clr-primary:   #1A1A1A;
+    --clr-accent:    #C9993F;
+    --clr-bg:        #F5F2ED;
+    --clr-white:     #FFFFFF;
+    --clr-text:      #1A1A1A;
+    --clr-muted:     #6B6B6B;
+    --clr-border:    #D9D4CC;
+    --clr-error:     #D32F2F;
+    --clr-success:   #388E3C;
+	--font-display:  'Epilogue', sans-serif;
+	--font-main:     'Work Sans', sans-serif;
+    --radius:        4px;
+    --shadow:        0 4px 24px rgba(0,0,0,0.08);
+    --transition:    0.3s ease;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-main);
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main { flex: 1; }
+
+a { text-decoration: none; color: inherit; }
+
+img { max-width: 100%; display: block; }
+
+/* ---- Buttons ---- */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background var(--transition), transform var(--transition), color var(--transition);
+}
+
+.btn-primary {
+    background: var(--clr-primary);
+    color: var(--clr-white);
+}
+.btn-primary:hover {
+    background: #333;
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--clr-primary);
+    border: 1.5px solid var(--clr-primary);
+}
+.btn-outline:hover {
+    background: var(--clr-primary);
+    color: var(--clr-white);
+}
+
+.btn-full { width: 100%; text-align: center; }
+
+/* ---- Alerts ---- */
+.alert {
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    font-size: 0.88rem;
+}
+.alert-error {
+    background: #FFEBEE;
+    color: var(--clr-error);
+    border-left: 3px solid var(--clr-error);
+}
+.alert-success {
+    background: #E8F5E9;
+    color: var(--clr-success);
+    border-left: 3px solid var(--clr-success);
+}
+
+/* ---- Container ---- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+/* ---- Forms ---- */
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-bottom: 1.5px solid var(--clr-border);
+    background: transparent;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    color: var(--clr-text);
+    outline: none;
+    transition: border-color var(--transition);
+    border-radius: 0;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-bottom-color: var(--clr-primary);
+}
+
+.form-group input::placeholder {
+    color: #BBBBBB;
+}
+
+/* ---- Shows Grid ---- */
+.shows-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.show-card {
+    flex: 1 1 280px;
+    max-width: 340px;
+    background: var(--clr-white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform var(--transition);
+    cursor: pointer;
+}
+.show-card:hover { transform: translateY(-4px); }
+
+.show-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.show-card-info { padding: 16px; }
+
+.show-card-info .genre {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    margin-bottom: 6px;
+}
+
+.show-card-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.show-card-info .date,
+.show-card-info .venue {
+    font-size: 0.82rem;
+    color: var(--clr-muted);
+}
+
+.show-card-info .price {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 8px;
+    color: var(--clr-primary);
+}
+
+/* ---- Overlay (for off-canvas) ---- */
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 100;
+}
+.overlay.active { display: block; }
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .container { padding: 0 20px; }
+    .shows-grid { flex-direction: column; }
+    .show-card { max-width: 100%; }
+}
