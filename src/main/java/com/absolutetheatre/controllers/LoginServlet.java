@@ -12,11 +12,11 @@ import java.sql.*;
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
-        req.getRequestDispatcher("/webapp/index.jsp").forward(req, resp);
-    }
+	@Override
+	protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+	        throws ServletException, IOException {
+	    req.getRequestDispatcher("/index.jsp").forward(req, resp);
+	}
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
@@ -58,18 +58,18 @@ public class LoginServlet extends HttpServlet {
                     } else {
                         // Wrong password
                         req.setAttribute("error", "Invalid email or password.");
-                        req.getRequestDispatcher("/WEB-INF/pages/index.jsp").forward(req, resp);
+                        req.getRequestDispatcher("/index.jsp").forward(req, resp);
                     }
                 } else {
                     // Email not found in database (use generic error for security)
                     req.setAttribute("error", "Invalid email or password.");
-                    req.getRequestDispatcher("/WEB-INF/pages/index.jsp").forward(req, resp);
+                    req.getRequestDispatcher("/index.jsp").forward(req, resp);
                 }
             }
         } catch (SQLException e) {
             e.printStackTrace(); 
             req.setAttribute("error", "Database error occurred. Please try again.");
-            req.getRequestDispatcher("/WEB-INF/pages/index.jsp").forward(req, resp);
+            req.getRequestDispatcher("/index.jsp").forward(req, resp);
         }
     }
 

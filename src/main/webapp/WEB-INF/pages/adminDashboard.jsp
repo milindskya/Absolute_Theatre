@@ -243,8 +243,8 @@
                             <div class="upcoming-show-card">
                                 <c:choose>
                                     <c:when test="${not empty show.imageUrl}">
-                                        <img src="${pageContext.request.contextPath}/${show.imageUrl}"
-                                             alt="${show.title}">
+                                        <img src="${show.imageUrl}"
+										     alt="${show.title}">
                                     </c:when>
                                     <c:otherwise>
                                         <div class="upcoming-show-img-placeholder">NO IMAGE</div>
@@ -266,7 +266,7 @@
 
 <!-- FAB -->
 <button class="admin-fab" title="Add Show"
-        onclick="window.location='${pageContext.request.contextPath}/adminShows/form'">+</button>
+        onclick="window.location='${pageContext.request.contextPath}/adminShows'">+</button>
 
 </body>
 </html>

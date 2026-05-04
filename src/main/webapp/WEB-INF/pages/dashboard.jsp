@@ -1,5 +1,3 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
@@ -46,7 +44,7 @@
                             <div class="show-card">
                                 <c:choose>
                                     <c:when test="${not empty show.imageUrl}">
-                                        <img src="${pageContext.request.contextPath}/${show.imageUrl}" alt="${show.title}">
+                                        <img src="${show.imageUrl}" alt="${show.title}">
                                     </c:when>
                                     <c:otherwise>
                                         <div style="width:100%;height:200px;background:#2d2d2d;

@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<!DOCTYPE html>
 <%@ page import="com.absolutetheatre.model.User" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -139,9 +140,7 @@
             border-radius: var(--radius);
             flex: 1;
         }
-        .curated-side-card.light {
-            background: var(--clr-white);
-        }
+        .curated-side-card.light { background: var(--clr-white); }
         .curated-side-card.dark {
             background: var(--clr-primary);
             color: var(--clr-white);
@@ -154,9 +153,7 @@
             color: var(--clr-muted);
             margin-bottom: 10px;
         }
-        .curated-side-card.dark .card-label {
-            color: rgba(255,255,255,0.5);
-        }
+        .curated-side-card.dark .card-label { color: rgba(255,255,255,0.5); }
         .curated-side-card h3 {
             font-family: var(--font-display);
             font-size: 1.1rem;
@@ -207,12 +204,29 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 32px;
         }
+        .np-card {
+            cursor: pointer;
+            transition: transform var(--transition);
+        }
+        .np-card:hover { transform: translateY(-3px); }
         .np-card img {
             width: 100%;
             height: 220px;
             object-fit: cover;
             border-radius: var(--radius);
             margin-bottom: 14px;
+        }
+        .np-card-img-placeholder {
+            width: 100%;
+            height: 220px;
+            background: #2d2d2d;
+            border-radius: var(--radius);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.2);
+            font-size: 0.75rem;
         }
         .np-card .np-label {
             font-size: 0.7rem;
@@ -232,6 +246,13 @@
             font-size: 0.8rem;
             color: var(--clr-muted);
         }
+        .np-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 0;
+            color: var(--clr-muted);
+        }
+        .np-empty p { margin-bottom: 20px; font-size: 0.95rem; }
         .view-all-wrap {
             text-align: center;
             margin-top: 48px;
@@ -263,6 +284,9 @@
 
 <div class="overlay" id="overlay"></div>
 
+<!-- ============================================================
+     AUTH OFF-CANVAS PANEL
+     ============================================================ -->
 <div class="auth-panel" id="authPanel">
     <div class="auth-panel-header">
         <span class="auth-panel-brand">Absolute Theatre</span>
@@ -296,6 +320,7 @@
         </button>
     </div>
 
+    <!-- ACCOUNT PANE -->
     <div class="auth-pane active" id="pane-account">
         <h2 class="auth-panel-title">Your Account</h2>
         <p class="auth-panel-subtitle">Book your next extraordinary experience with us.</p>
@@ -308,6 +333,7 @@
         </div>
     </div>
 
+    <!-- SIGN IN PANE -->
     <div class="auth-pane" id="pane-signin">
         <h2 class="auth-panel-title">The Digital Proscenium</h2>
         <p class="auth-panel-subtitle">Sign in to your account to book shows and manage your experience.</p>
@@ -345,6 +371,7 @@
         </div>
     </div>
 
+    <!-- REGISTER PANE -->
     <div class="auth-pane" id="pane-register">
         <h2 class="auth-panel-title">It's nice<br>to meet you</h2>
         <p class="auth-panel-subtitle">Enter your details below to create an account.</p>
@@ -396,15 +423,12 @@
                     </button>
                 </div>
             </div>
-
             <div class="auth-checkbox">
                 <input type="checkbox" id="newsletter">
                 <label for="newsletter">Yes, I would like to receive the Absolute Theatre newsletter,
                     exclusive pre-sale access, and updates on upcoming performances.</label>
             </div>
-            <button type="submit" class="btn btn-primary btn-full">
-                Create Account
-            </button>
+            <button type="submit" class="btn btn-primary btn-full">Create Account</button>
             <div class="auth-divider">or</div>
             <p style="text-align:center; font-size:0.85rem;">
                 Already have an account?
@@ -419,6 +443,9 @@
     </div>
 </div>
 
+<!-- ============================================================
+     HERO
+     ============================================================ -->
 <section class="hero">
     <div class="hero-bg"></div>
     <div class="hero-content">
@@ -427,6 +454,9 @@
     </div>
 </section>
 
+<!-- ============================================================
+     CURATED STAGE
+     ============================================================ -->
 <section class="curated-section">
     <div class="container">
         <div class="curated-header">
@@ -443,8 +473,8 @@
         <div class="curated-grid">
             <div class="curated-featured">
                 <div style="width:100%;height:280px;background:linear-gradient(135deg,#1a1a2e,#0f3460);
-                            display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);
-                            font-size:0.8rem;letter-spacing:0.1em;">SHOW IMAGE</div>
+                            display:flex;align-items:center;justify-content:center;
+                            color:rgba(255,255,255,0.3);font-size:0.8rem;letter-spacing:0.1em;">SHOW IMAGE</div>
                 <div class="curated-featured-info">
                     <p class="series-label">Orchestral Series</p>
                     <h3>The Midnight Symphony</h3>
@@ -469,36 +499,46 @@
     </div>
 </section>
 
+<!-- ============================================================
+     NOW PLAYING — pulled from database via HomeServlet
+     ============================================================ -->
 <section class="now-playing-section">
     <div class="container">
         <h2>Now Playing</h2>
         <p class="section-sub">Selected highlights from our current and upcoming production calendar.</p>
+
         <div class="now-playing-grid">
-            <div class="np-card">
-                <div style="width:100%;height:220px;background:#2d2d2d;border-radius:4px;margin-bottom:14px;
-                            display:flex;align-items:center;justify-content:center;
-                            color:rgba(255,255,255,0.2);font-size:0.75rem;">IMAGE</div>
-                <p class="np-label">Modern Drama</p>
-                <h3>The Glass Horizon</h3>
-                <p class="np-meta">14 Oct — 03 Nov 2026 &nbsp;&#9679;&nbsp; The Grand Hall</p>
-            </div>
-            <div class="np-card">
-                <div style="width:100%;height:220px;background:#1a1a1a;border-radius:4px;margin-bottom:14px;
-                            display:flex;align-items:center;justify-content:center;
-                            color:rgba(255,255,255,0.2);font-size:0.75rem;">IMAGE</div>
-                <p class="np-label">Dance &amp; Movement</p>
-                <h3>Echoes of Form</h3>
-                <p class="np-meta">22 Oct — 15 Nov 2026 &nbsp;&#9679;&nbsp; Studio One</p>
-            </div>
-            <div class="np-card">
-                <div style="width:100%;height:220px;background:#3d3d3d;border-radius:4px;margin-bottom:14px;
-                            display:flex;align-items:center;justify-content:center;
-                            color:rgba(255,255,255,0.2);font-size:0.75rem;">IMAGE</div>
-                <p class="np-label">Workshops</p>
-                <h3>The Director's Lens</h3>
-                <p class="np-meta">Starting 05 Nov 2026 &nbsp;&#9679;&nbsp; Creative Lab</p>
-            </div>
+            <c:choose>
+                <c:when test="${empty nowPlaying}">
+                    <div class="np-empty">
+                        <p>No upcoming shows at the moment. Check back soon!</p>
+                        <a href="${pageContext.request.contextPath}/shows"
+                           class="btn btn-primary" style="display:inline-block;">
+                            Browse All Shows
+                        </a>
+                    </div>
+                </c:when>
+                <c:otherwise>
+                    <c:forEach var="show" items="${nowPlaying}">
+                        <div class="np-card"
+                             onclick="window.location='${pageContext.request.contextPath}/shows'">
+                            <c:choose>
+                                <c:when test="${not empty show.imageUrl}">
+                                    <img src="${show.imageUrl}" alt="${show.title}">
+                                </c:when>
+                                <c:otherwise>
+                                    <div class="np-card-img-placeholder">NO IMAGE</div>
+                                </c:otherwise>
+                            </c:choose>
+                            <p class="np-label">${show.genre}</p>
+                            <h3>${show.title}</h3>
+                            <p class="np-meta">${show.showDate} &nbsp;&#9679;&nbsp; ${show.venueName}</p>
+                        </div>
+                    </c:forEach>
+                </c:otherwise>
+            </c:choose>
         </div>
+
         <div class="view-all-wrap">
             <a href="${pageContext.request.contextPath}/shows" class="view-all-link">
                 View All Productions &rarr;
@@ -555,18 +595,16 @@
         input.type = input.type === 'password' ? 'text' : 'password';
     }
 
-    // Consolidated Auto-Open Tab Logic
-    <% 
-        String authType = (String)request.getAttribute("authType"); 
-        boolean hasError = (request.getAttribute("error") != null);
+    // Auto-open correct auth tab based on server signals
+    <%
+        String authType = (String) request.getAttribute("authType");
         boolean justRegistered = (request.getParameter("registered") != null);
     %>
-
     window.addEventListener('load', function() {
-        var currentAuthType = "<%= authType %>";
-        if ("register" === currentAuthType) {
+        var currentAuthType = "<%= authType != null ? authType : "" %>";
+        if (currentAuthType === "register") {
             switchTab('register');
-        } else if ("login" === currentAuthType || <%= justRegistered %>) {
+        } else if (currentAuthType === "login" || <%= justRegistered %>) {
             switchTab('signin');
         }
     });
