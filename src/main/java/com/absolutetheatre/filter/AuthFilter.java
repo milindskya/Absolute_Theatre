@@ -6,7 +6,7 @@ import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.*;
 import java.io.IOException;
 
-@WebFilter(urlPatterns = {"/dashboard", "/dashboard/*", "/booking/*", "/adminDashboard", "/adminDashboard/*", "/profile/*"})
+@WebFilter(urlPatterns = {"/dashboard", "/dashboard/*", "/booking", "/booking/*", "/adminDashboard", "/adminDashboard/*", "/profile/*"})
 public class AuthFilter implements Filter {
 
     @Override

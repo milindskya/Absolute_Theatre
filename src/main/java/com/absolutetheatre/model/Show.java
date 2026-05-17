@@ -18,6 +18,7 @@ public class Show {
     private String status;
     private Timestamp createdAt;
     private String venueName; // for JOIN queries
+    private String thumbnailUrl;
 
     public Show() {}
 
@@ -59,4 +60,7 @@ public class Show {
 
     public String getVenueName() { return venueName; }
     public void setVenueName(String v) { this.venueName = v; }
+    
+    public String getThumbnailUrl() { return thumbnailUrl; }
+    public void setThumbnailUrl(String url) { this.thumbnailUrl = url; }
 }

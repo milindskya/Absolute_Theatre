@@ -34,6 +34,7 @@ public class HomeServlet extends HttpServlet {
                 show.setGenre(rs.getString("genre"));
                 show.setShowDate(rs.getDate("show_date"));
                 show.setImageUrl(rs.getString("image_url"));
+                show.setThumbnailUrl(rs.getString("thumbnail_url"));
                 show.setVenueName(rs.getString("venue_name"));
                 nowPlaying.add(show);
             }

@@ -51,6 +51,7 @@ public class AdminShowsServlet extends HttpServlet {
             	    show.setDurationMin(rs.getInt("duration_min"));
             	    show.setPrice(rs.getDouble("price"));
             	    show.setImageUrl(rs.getString("image_url"));
+            	    show.setThumbnailUrl(rs.getString("thumbnail_url"));
             	    show.setStatus(rs.getString("status"));
             	    show.setVenueId(rs.getInt("venue_id"));
             	    show.setVenueName(rs.getString("venue_name"));
@@ -79,6 +80,7 @@ public class AdminShowsServlet extends HttpServlet {
         String duration    = req.getParameter("duration");
         String price       = req.getParameter("price");
         String imageUrl    = req.getParameter("imageUrl");
+        String thumbnailUrl = req.getParameter("thumbnailUrl");
         String status      = req.getParameter("status");
 
         // Basic validation
@@ -95,23 +97,24 @@ public class AdminShowsServlet extends HttpServlet {
         }
 
         String sql = "INSERT INTO shows (title, genre, venue_id, description, show_date, " +
-                     "show_time, duration_min, price, image_url, status) " +
-                     "VALUES (?,?,?,?,?,?,?,?,?,?)";
+                "show_time, duration_min, price, image_url, thumbnail_url, status) " +
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?)";
 
         try (Connection conn = DBConfig.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, title.trim());
-            ps.setString(2, genre.trim());
-            ps.setInt(3, Integer.parseInt(venueId));
-            ps.setString(4, description != null ? description.trim() : "");
-            ps.setDate(5, Date.valueOf(showDate));
-            ps.setTime(6, Time.valueOf(showTime + ":00"));
-            ps.setInt(7, duration != null && !duration.isEmpty() ? Integer.parseInt(duration) : 0);
-            ps.setDouble(8, Double.parseDouble(price));
-            ps.setString(9, imageUrl != null ? imageUrl.trim() : "");
-            ps.setString(10, status != null ? status : "DRAFT");
-
+        	ps.setString(1, title.trim());
+        	ps.setString(2, genre.trim());
+        	ps.setInt(3, Integer.parseInt(venueId));
+        	ps.setString(4, description != null ? description.trim() : "");
+        	ps.setDate(5, Date.valueOf(showDate));
+        	ps.setTime(6, Time.valueOf(showTime + ":00"));
+        	ps.setInt(7, duration != null && !duration.isEmpty() ? Integer.parseInt(duration) : 0);
+        	ps.setDouble(8, Double.parseDouble(price));
+        	ps.setString(9, imageUrl != null ? imageUrl.trim() : "");
+        	ps.setString(10, thumbnailUrl != null ? thumbnailUrl.trim() : "");
+        	ps.setString(11, status != null ? status : "DRAFT");
+        	
             ps.executeUpdate();
             req.setAttribute("formSuccess", "Show added successfully!");
 

@@ -15,7 +15,6 @@
 <%@ include file="header.jsp" %>
 
 <main>
-    <!-- Welcome Banner -->
     <section class="dashboard-hero">
         <div class="container">
             <h1>Welcome back, ${user.fullName}!</h1>
@@ -23,7 +22,6 @@
         </div>
     </section>
 
-    <!-- Upcoming Shows -->
     <section class="dashboard-section">
         <div class="container">
             <div class="section-header">
@@ -43,6 +41,9 @@
                         <c:forEach var="show" items="${upcomingShows}">
                             <div class="show-card">
                                 <c:choose>
+                                    <c:when test="${not empty show.thumbnailUrl}">
+                                        <img src="${show.thumbnailUrl}" alt="${show.title}">
+                                    </c:when>
                                     <c:when test="${not empty show.imageUrl}">
                                         <img src="${show.imageUrl}" alt="${show.title}">
                                     </c:when>

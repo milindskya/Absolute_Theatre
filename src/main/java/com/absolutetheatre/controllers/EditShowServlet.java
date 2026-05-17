@@ -24,6 +24,7 @@ public class EditShowServlet extends HttpServlet {
         String duration    = req.getParameter("duration");
         String price       = req.getParameter("price");
         String imageUrl    = req.getParameter("imageUrl");
+        String thumbnailUrl = req.getParameter("thumbnailUrl");
         String status      = req.getParameter("status");
 
         if (showId == null || showId.trim().isEmpty()) {
@@ -32,8 +33,8 @@ public class EditShowServlet extends HttpServlet {
         }
 
         String sql = "UPDATE shows SET title=?, genre=?, venue_id=?, description=?, " +
-                     "show_date=?, show_time=?, duration_min=?, price=?, " +
-                     "image_url=?, status=? WHERE show_id=?";
+                "show_date=?, show_time=?, duration_min=?, price=?, " +
+                "image_url=?, thumbnail_url=?, status=? WHERE show_id=?";
 
         try (Connection conn = DBConfig.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -47,8 +48,9 @@ public class EditShowServlet extends HttpServlet {
             ps.setInt(7, duration != null && !duration.isEmpty() ? Integer.parseInt(duration) : 0);
             ps.setDouble(8, Double.parseDouble(price));
             ps.setString(9, imageUrl != null ? imageUrl.trim() : "");
-            ps.setString(10, status);
-            ps.setInt(11, Integer.parseInt(showId));
+            ps.setString(10, thumbnailUrl != null ? thumbnailUrl.trim() : "");
+            ps.setString(11, status);
+            ps.setInt(12, Integer.parseInt(showId));
 
             ps.executeUpdate();
             req.getSession().setAttribute("editSuccess", "Show updated successfully!");

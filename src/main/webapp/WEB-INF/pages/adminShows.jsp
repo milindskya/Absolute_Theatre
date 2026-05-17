@@ -204,21 +204,38 @@
                                        step="0.01" min="0" required>
                             </div>
                         </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Image URL</label>
-                                <input type="text" name="imageUrl"
-                                       placeholder="https://i.imgur.com/yourimage.jpg">
-                            </div>
-                            <div class="form-group">
-                                <label>Status <span class="req">*</span></label>
-                                <select name="status" required>
-                                    <option value="DRAFT">Draft</option>
-                                    <option value="ACTIVE">Active</option>
-                                    <option value="CANCELLED">Cancelled</option>
-                                </select>
-                            </div>
+
+                        <%-- ====== TWO IMAGE FIELDS ====== --%>
+                        <div class="form-group">
+                            <label>Background Image URL
+                                <span style="font-weight:400;font-size:0.72rem;color:var(--clr-muted);
+                                             text-transform:none;letter-spacing:0;">
+                                    — used on the show detail page hero
+                                </span>
+                            </label>
+                            <input type="text" name="imageUrl"
+                                   placeholder="https://i.imgur.com/background.jpg">
                         </div>
+                        <div class="form-group">
+                            <label>Thumbnail URL
+                                <span style="font-weight:400;font-size:0.72rem;color:var(--clr-muted);
+                                             text-transform:none;letter-spacing:0;">
+                                    — used on cards, grids &amp; listings
+                                </span>
+                            </label>
+                            <input type="text" name="thumbnailUrl"
+                                   placeholder="https://i.imgur.com/thumbnail.jpg">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Status <span class="req">*</span></label>
+                            <select name="status" required>
+                                <option value="DRAFT">Draft</option>
+                                <option value="ACTIVE">Active</option>
+                                <option value="CANCELLED">Cancelled</option>
+                            </select>
+                        </div>
+
                         <div class="add-show-submit-row">
                             <button type="submit" class="btn-add-show">Add Performance</button>
                         </div>
@@ -297,12 +314,13 @@
                                                data-duration="${show.durationMin}"
                                                data-price="${show.price}"
                                                data-imageurl="${show.imageUrl}"
+                                               data-thumbnailurl="${show.thumbnailUrl}"
                                                data-status="${show.status}">Edit</a>
                                             <a href="#"
-                                            	class="table-action-link delete-btn"
-                                            	style="color:#D32F2F;"
-                                            	data-id="${show.showId}"
-                                            	data-title="${show.title}">Delete</a>
+                                               class="table-action-link delete-btn"
+                                               style="color:#D32F2F;"
+                                               data-id="${show.showId}"
+                                               data-title="${show.title}">Delete</a>
                                         </td>
                                     </tr>
                                 </c:forEach>
@@ -330,14 +348,9 @@
         <%
             String editSuccess = (String) session.getAttribute("editSuccess");
             String editError   = (String) session.getAttribute("editError");
-            if (editSuccess != null) {
-                session.removeAttribute("editSuccess");
-        %>
+            if (editSuccess != null) { session.removeAttribute("editSuccess"); %>
             <div class="form-alert success"><%= editSuccess %></div>
-        <%  }
-            if (editError != null) {
-                session.removeAttribute("editError");
-        %>
+        <% } if (editError != null) { session.removeAttribute("editError"); %>
             <div class="form-alert error"><%= editError %></div>
         <% } %>
 
@@ -393,20 +406,35 @@
                 </div>
             </div>
 
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Image URL</label>
-                    <input type="text" name="imageUrl" id="editImageUrl"
-                           placeholder="https://i.imgur.com/yourimage.jpg">
-                </div>
-                <div class="form-group">
-                    <label>Status <span class="req">*</span></label>
-                    <select name="status" id="editStatus" required>
-                        <option value="DRAFT">Draft</option>
-                        <option value="ACTIVE">Active</option>
-                        <option value="CANCELLED">Cancelled</option>
-                    </select>
-                </div>
+            <%-- ====== TWO IMAGE FIELDS IN EDIT MODAL ====== --%>
+            <div class="form-group">
+                <label>Background Image URL
+                    <span style="font-weight:400;font-size:0.72rem;color:var(--clr-muted);
+                                 text-transform:none;letter-spacing:0;">
+                        — show detail page hero
+                    </span>
+                </label>
+                <input type="text" name="imageUrl" id="editImageUrl"
+                       placeholder="https://i.imgur.com/background.jpg">
+            </div>
+            <div class="form-group">
+                <label>Thumbnail URL
+                    <span style="font-weight:400;font-size:0.72rem;color:var(--clr-muted);
+                                 text-transform:none;letter-spacing:0;">
+                        — cards, grids &amp; listings
+                    </span>
+                </label>
+                <input type="text" name="thumbnailUrl" id="editThumbnailUrl"
+                       placeholder="https://i.imgur.com/thumbnail.jpg">
+            </div>
+
+            <div class="form-group">
+                <label>Status <span class="req">*</span></label>
+                <select name="status" id="editStatus" required>
+                    <option value="DRAFT">Draft</option>
+                    <option value="ACTIVE">Active</option>
+                    <option value="CANCELLED">Cancelled</option>
+                </select>
             </div>
 
             <div class="add-show-submit-row">
@@ -462,37 +490,30 @@
 </div>
 
 <script>
-    // Wire up all Edit buttons using data attributes — no JSTL inside JS
     document.querySelectorAll('.edit-btn').forEach(function(btn) {
         btn.addEventListener('click', function(e) {
             e.preventDefault();
             var d = this.dataset;
 
-            document.getElementById('editShowId').value      = d.id;
-            document.getElementById('editTitle').value       = d.title;
-            document.getElementById('editGenre').value       = d.genre;
-            document.getElementById('editDescription').value = d.description || '';
-            document.getElementById('editShowDate').value    = d.showdate;
-            // showtime comes as HH:mm:ss — trim to HH:mm for the time input
-            document.getElementById('editShowTime').value    = d.showtime
-                                                                ? d.showtime.substring(0, 5)
-                                                                : '';
-            document.getElementById('editDuration').value    = d.duration || '';
-            document.getElementById('editPrice').value       = d.price;
-            document.getElementById('editImageUrl').value    = d.imageurl || '';
+            document.getElementById('editShowId').value        = d.id;
+            document.getElementById('editTitle').value         = d.title;
+            document.getElementById('editGenre').value         = d.genre;
+            document.getElementById('editDescription').value   = d.description || '';
+            document.getElementById('editShowDate').value      = d.showdate;
+            document.getElementById('editShowTime').value      = d.showtime ? d.showtime.substring(0, 5) : '';
+            document.getElementById('editDuration').value      = d.duration || '';
+            document.getElementById('editPrice').value         = d.price;
+            document.getElementById('editImageUrl').value      = d.imageurl || '';
+            document.getElementById('editThumbnailUrl').value  = d.thumbnailurl || '';
 
-            // Set venue dropdown
             var venueSelect = document.getElementById('editVenueId');
             for (var i = 0; i < venueSelect.options.length; i++) {
-                venueSelect.options[i].selected =
-                    (venueSelect.options[i].value === d.venueid);
+                venueSelect.options[i].selected = (venueSelect.options[i].value === d.venueid);
             }
 
-            // Set status dropdown
             var statusSelect = document.getElementById('editStatus');
             for (var j = 0; j < statusSelect.options.length; j++) {
-                statusSelect.options[j].selected =
-                    (statusSelect.options[j].value === d.status);
+                statusSelect.options[j].selected = (statusSelect.options[j].value === d.status);
             }
 
             document.getElementById('editModalOverlay').classList.add('active');
@@ -505,16 +526,14 @@
         document.body.style.overflow = '';
     }
 
-    // Close when clicking outside the modal box
     document.getElementById('editModalOverlay').addEventListener('click', function(e) {
         if (e.target === this) closeEditModal();
     });
-    
- // Wire up Delete buttons
+
     document.querySelectorAll('.delete-btn').forEach(function(btn) {
         btn.addEventListener('click', function(e) {
             e.preventDefault();
-            document.getElementById('deleteShowId').value  = this.dataset.id;
+            document.getElementById('deleteShowId').value = this.dataset.id;
             document.getElementById('deleteShowName').textContent = this.dataset.title;
             document.getElementById('deleteModalOverlay').classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -529,7 +548,6 @@
     document.getElementById('deleteModalOverlay').addEventListener('click', function(e) {
         if (e.target === this) closeDeleteModal();
     });
-    
 </script>
 
 </body>

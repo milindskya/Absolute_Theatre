@@ -17,7 +17,6 @@
 </head>
 <body class="shows-page">
 
-<!-- ====== TOPBAR (non-fixed, light) ====== -->
 <div class="shows-topbar">
     <div class="shows-topbar-left">
         <a href="${pageContext.request.contextPath}/" class="shows-topbar-logo">Absolute Theatre</a>
@@ -27,12 +26,17 @@
         </ul>
     </div>
     <div class="shows-topbar-right">
-        <div class="shows-search-bar">
-            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-            </svg>
-            <input type="text" placeholder="Search">
-        </div>
+        <form action="${pageContext.request.contextPath}/shows" method="get"
+		      style="display:flex;align-items:center;">
+		    <div class="shows-search-bar">
+		        <svg width="14" height="14" fill="none" stroke="currentColor"
+		             stroke-width="2" viewBox="0 0 24 24">
+		            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+		        </svg>
+		        <input type="text" name="search" placeholder="Search shows..."
+		               value="${searchQuery}" autocomplete="off">
+		    </div>
+		</form>
         <% if (currentUser != null) { %>
             <a href="${pageContext.request.contextPath}/dashboard" class="shows-topbar-icon" title="My Account">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -58,7 +62,6 @@
     </div>
 </div>
 
-<!-- Auth overlay + panel (reused from index) -->
 <div class="overlay" id="overlay"></div>
 <div class="auth-panel" id="authPanel">
     <div class="auth-panel-header">
@@ -159,23 +162,30 @@
     </div>
 </div>
 
-<!-- ====== BREADCRUMB ====== -->
 <div class="breadcrumb">
     <a href="${pageContext.request.contextPath}/">Home</a>
     <span class="sep">›</span>
     <span>What's On</span>
 </div>
 
-<!-- ====== PAGE TITLE ====== -->
 <div class="shows-page-title">
     <h1>What's On</h1>
+    <c:if test="${not empty searchQuery}">
+        <p style="font-size:0.9rem;color:var(--clr-muted);margin-top:8px;">
+            Showing results for <strong style="color:var(--clr-primary);">"${searchQuery}"</strong>
+            — ${shows.size()} show(s) found &nbsp;
+            <a href="${pageContext.request.contextPath}/shows"
+               style="font-size:0.82rem;color:var(--clr-muted);text-decoration:underline;">
+                Clear search
+            </a>
+        </p>
+    </c:if>
 </div>
 
-<!-- ====== FILTER BAR ====== -->
 <form method="get" action="${pageContext.request.contextPath}/shows" id="filterForm">
+<input type="hidden" name="search" value="${searchQuery}">
     <div class="filter-bar">
         <span class="filter-label">Filter:</span>
-
         <div class="filter-select-wrap">
             <select name="genre" onchange="document.getElementById('filterForm').submit()">
                 <option value="">Category</option>
@@ -184,23 +194,18 @@
                 </c:forEach>
             </select>
         </div>
-
         <div class="filter-divider"></div>
-
         <div class="filter-date-group">
             <span class="date-label">From:</span>
             <input type="date" name="from" value="${fromDate}"
                    onchange="document.getElementById('filterForm').submit()">
         </div>
-
         <div class="filter-divider"></div>
-
         <div class="filter-date-group">
             <span class="date-label">To:</span>
             <input type="date" name="to" value="${toDate}"
                    onchange="document.getElementById('filterForm').submit()">
         </div>
-
         <button type="button" class="filter-clear"
                 onclick="window.location='${pageContext.request.contextPath}/shows'">
             Clear All
@@ -208,12 +213,10 @@
     </div>
 </form>
 
-<!-- ====== ERROR ====== -->
 <c:if test="${not empty error}">
     <div class="shows-error">${error}</div>
 </c:if>
 
-<!-- ====== SHOWS GRID ====== -->
 <div class="shows-page-grid">
     <c:choose>
         <c:when test="${empty shows}">
@@ -227,15 +230,16 @@
                 <div class="show-listing-card"
                      onclick="window.location='${pageContext.request.contextPath}/show?id=${show.showId}'">
                     <c:choose>
-					    <c:when test="${not empty show.imageUrl}">
-					        <img class="show-listing-img"
-					             src="${show.imageUrl}"
-					             alt="${show.title}">
-					    </c:when>
-					    <c:otherwise>
-					        <div class="show-listing-img-placeholder">NO IMAGE</div>
-					    </c:otherwise>
-					</c:choose>
+                        <c:when test="${not empty show.thumbnailUrl}">
+                            <img class="show-listing-img" src="${show.thumbnailUrl}" alt="${show.title}">
+                        </c:when>
+                        <c:when test="${not empty show.imageUrl}">
+                            <img class="show-listing-img" src="${show.imageUrl}" alt="${show.title}">
+                        </c:when>
+                        <c:otherwise>
+                            <div class="show-listing-img-placeholder">NO IMAGE</div>
+                        </c:otherwise>
+                    </c:choose>
                     <p class="show-listing-genre">${show.genre}</p>
                     <h3 class="show-listing-title">${show.title}</h3>
                     <p class="show-listing-date">${show.showDate}</p>
@@ -246,14 +250,12 @@
     </c:choose>
 </div>
 
-<!-- ====== LOAD MORE ====== -->
 <c:if test="${not empty shows}">
     <div class="load-more-wrap">
         <button class="btn-load-more">Load More Performances</button>
     </div>
 </c:if>
 
-<!-- ====== FOOTER ====== -->
 <footer class="site-footer">
     <div class="container footer-inner">
         <div class="footer-logo">Absolute Theatre</div>

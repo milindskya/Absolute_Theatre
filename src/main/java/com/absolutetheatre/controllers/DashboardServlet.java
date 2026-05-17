@@ -37,6 +37,7 @@ public class DashboardServlet extends HttpServlet {
                 show.setShowTime(rs.getTime("show_time"));
                 show.setPrice(rs.getDouble("price"));
                 show.setImageUrl(rs.getString("image_url"));
+                show.setThumbnailUrl(rs.getString("thumbnail_url"));
                 show.setVenueName(rs.getString("venue_name"));
                 upcomingShows.add(show);
             }
